@@ -16,7 +16,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PDF: Akriti_Agrawal_Resume.pdf
+  PDF: Akriti_Agrawal_Resume.pdf                # one page, checked below
+  MASTER_PDF: Akriti_Agrawal_Resume_Master.pdf  # full master resume, no page limit
 
 jobs:
   build:
@@ -25,34 +26,41 @@ jobs:
       - name: Check out
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - name: Compile LaTeX
+      - name: Compile one-page resume
         uses: xu-cheng/latex-action@e2f99d4b3685b0da93f97e1b86ad8fab81105098 # v3
         with:
           root_file: resume.tex
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -jobname=Akriti_Agrawal_Resume
 
+      - name: Compile master resume
+        uses: xu-cheng/latex-action@e2f99d4b3685b0da93f97e1b86ad8fab81105098 # v3
+        with:
+          root_file: resume-master.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -jobname=Akriti_Agrawal_Resume_Master
+
       - name: Install poppler-utils
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
 
-      - name: Check PDF (1 page, no Type 3 fonts, text extracts)
+      - name: Check PDFs (one-page version is 1 page; both have no Type 3 fonts and text extracts)
         run: |
           set -euo pipefail
-          test -f "$PDF" || { echo "::error::$PDF was not produced"; exit 1; }
+          for f in "$PDF" "$MASTER_PDF"; do
+            test -f "$f" || { echo "::error::$f was not produced"; exit 1; }
+            echo "$f: $(pdfinfo "$f" | awk '/^Pages:/ {print $2}') page(s)"
+
+            pdffonts "$f"
+            if pdffonts "$f" | grep -q "Type 3"; then
+              echo "::error::$f contains Type 3 fonts"; exit 1
+            fi
+
+            if ! pdftotext "$f" - | grep -q "Akriti Agrawal"; then
+              echo "::error::Extracted text of $f does not contain 'Akriti Agrawal'"; exit 1
+            fi
+          done
 
           pages=$(pdfinfo "$PDF" | awk '/^Pages:/ {print $2}')
-          echo "Pages: $pages"
           if [ "$pages" != "1" ]; then
-            echo "::error::Resume must be exactly 1 page, got $pages"; exit 1
-          fi
-
-          pdffonts "$PDF"
-          if pdffonts "$PDF" | grep -q "Type 3"; then
-            echo "::error::PDF contains Type 3 fonts"; exit 1
-          fi
-
-          pdftotext "$PDF" resume.txt
-          if ! grep -q "Akriti Agrawal" resume.txt; then
-            echo "::error::Extracted text does not contain 'Akriti Agrawal'"; exit 1
+            echo "::error::One-page resume must be exactly 1 page, got $pages. Wrap less important content in \\masteronly{...}."; exit 1
           fi
           echo "All checks passed."
 
@@ -60,7 +68,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Akriti_Agrawal_Resume
-          path: ${{ env.PDF }}
+          path: |
+            ${{ env.PDF }}
+            ${{ env.MASTER_PDF }}
           if-no-files-found: error
 
       - name: Set release name
@@ -76,7 +86,9 @@ jobs:
           name: Resume ${{ steps.meta.outputs.date }} (${{ steps.meta.outputs.sha }})
           target_commitish: ${{ github.sha }}
           body: Resume built from commit ${{ github.sha }}.
-          files: ${{ env.PDF }}
+          files: |
+            ${{ env.PDF }}
+            ${{ env.MASTER_PDF }}
           make_latest: "true"
           fail_on_unmatched_files: true
 
@@ -88,7 +100,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir site
-          cp "$PDF" site/
+          cp "$PDF" "$MASTER_PDF" site/
           touch site/.nojekyll
           cat > site/index.html <<HTML
           <!doctype html>
@@ -96,6 +108,7 @@ jobs:
           <title>Akriti Agrawal - Resume</title>
           <meta http-equiv="refresh" content="0; url=$PDF">
           <a href="$PDF">Akriti Agrawal - Resume (PDF)</a>
+          <a href="$MASTER_PDF">Master resume (PDF)</a>
           HTML
           cd site
           git init -q -b gh-pages
