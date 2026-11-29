@@ -1,0 +1,147 @@
+% Resume of Akriti Agrawal. Compile with pdflatex (see README.md).
+\documentclass[11pt]{article}
+
+% ---------- Page ----------
+\usepackage[a4paper,left=8mm,right=8mm,top=9mm,bottom=9mm]{geometry}
+\pagestyle{empty}
+
+% ---------- Fonts & text extraction (ATS) ----------
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lining]{ebgaramond}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{accsupp}
+
+% ---------- Links & PDF metadata ----------
+\definecolor{linkblue}{HTML}{1A3FBF}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  colorlinks=true, urlcolor=linkblue, linkcolor=linkblue,
+  pdftitle={Akriti Agrawal - Resume},
+  pdfauthor={Akriti Agrawal},
+  pdfsubject={Resume},
+}
+
+% ---------- Sizes ----------
+% Body ~11.4pt with slightly loose leading.
+\newcommand{\bodysize}{\fontsize{11.4pt}{14.4pt}\selectfont}
+\newcommand{\sbf}[1]{{\fontseries{sb}\selectfont #1}}   % semibold
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+% No hyphenation, so words extract whole for resume-screening software.
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+
+% Decorative icon: shown, but extracts as nothing in copied/parsed text.
+\newcommand{\icon}[1]{\BeginAccSupp{method=escape,ActualText={}}{\small#1}\EndAccSupp{}}
+
+% Indent of entries relative to the section heading.
+\newlength{\entryindent}\setlength{\entryindent}{9pt}
+
+% Vertical glue that spreads sections evenly down the page.
+\newcommand{\spread}{\vspace{0pt plus 1fill}}
+
+% ---------- Commands ----------
+% Underline at a fixed depth (like CSS text-underline-offset), same for every heading.
+\newcommand{\ulfixed}[1]{\setbox0\hbox{#1}\leavevmode\rlap{\rule[-2.6pt]{\wd0}{0.6pt}}\box0}
+% Section heading: ~14.5pt, semibold, underlined.
+\renewcommand{\section}[1]{%
+  \par\spread\vspace{7pt}%
+  {\fontsize{14.5pt}{17pt}\fontseries{sb}\selectfont\ulfixed{#1}\par}%
+  \vspace{2pt}}
+
+% \entry{bold title}{regular details}{italic date, right-aligned}
+\newcommand{\entry}[3]{%
+  \par\vspace{1pt}%
+  {\leftskip=\entryindent\sbf{#1}\ifx&#2&\else\ #2\fi\hfill\textit{#3}\par}}
+
+% Small filled-square bullets, indented under the entry.
+\newcommand{\sqbullet}{\raisebox{0.28ex}{\rule{0.3em}{0.3em}}}
+\setlist[itemize]{label=\sqbullet, leftmargin=30pt, labelsep=9pt,
+  itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt}
+
+% Skills line: indented like entries.
+\newcommand{\skill}[2]{{\leftskip=\entryindent\sbf{#1} #2\par}}
+
+% Header label column.
+\newcommand{\hlabel}[1]{\makebox[52pt][l]{#1}}
+
+\begin{document}
+\bodysize
+
+% ---------- Name & header ----------
+\begin{center}
+  {\fontsize{25pt}{28pt}\selectfont Akriti Agrawal\par}
+\end{center}
+\vspace{-6pt}
+
+{\leftskip=6pt\rightskip=1pt
+\hlabel{Education:}B.Tech, Data Science \& Artificial Intelligence, IIIT Naya Raipur, 2030%
+\hfill\href{https://github.com/Akriti-Agrawal}{\icon{\faGithub}\ github.com/Akriti-Agrawal}\par
+\hlabel{Contact:}+91-934-071-8921 \,|\, \href{mailto:agrwl.akriti@gmail.com}{agrwl.akriti@gmail.com}%
+\hfill\href{https://www.linkedin.com/in/akriti-agrawal-2001ab43b/}{\icon{\faLinkedin}\ linkedin.com/in/akriti-agrawal-2001ab43b}\par}
+\vspace{2pt}
+\hrule height 0.8pt
+\vspace{-2pt}
+
+% ---------- Education ----------
+\section{Education}
+\entry{B.Tech, Data Science \& Artificial Intelligence}{– IIIT Naya Raipur | CGPA: Result awaited}{2026–2030}
+\entry{Class XII, CBSE}{– Lions Public School, Kartala, Korba | Percentage: 77\%}{2025}
+\entry{Class X, CBSE}{– Delhi Public School NTPC, Korba | Percentage: 95\%}{2023}
+
+% ---------- Projects ----------
+\section{Projects}
+\entry{BYG – Campus Companion App}{(Android \& \href{https://byg.vercel.app}{Web}) | IT Workshop Team Project, 5 members}{Aug'26–Present}
+\begin{itemize}
+  \item Team project building an app for IIIT Naya Raipur students: class timetable, Bluetooth attendance, bus timings, mess menu and weather
+  \item Covered \textbf{authentication \& authorisation} with a teammate in the course viva: Google OAuth sign-in through Supabase Auth with PKCE, session restoration, college-domain checks, and class-role (CR/student) permissions enforced by PostgreSQL row-level security
+  \item Tested app builds and reported bugs; proposed feature and design ideas; presented and demoed the app for evaluation
+\end{itemize}
+\vspace{2pt}
+\entry{Web Projects}{(HTML, CSS, Bootstrap · hosted on GitHub Pages)}{2022}
+\begin{itemize}
+  \item \href{https://akriti-agrawal.github.io/tindog/}{TinDog}: single-page marketing site for a dog-matching app, with hero, features, testimonial carousel, press logos, 3-tier pricing table and call-to-action sections
+  \item \href{https://akriti-agrawal.github.io/cv/}{Personal Portfolio}: personal website with intro, about, skills and contact sections, built in Class IX
+\end{itemize}
+
+% ---------- Technical Skills ----------
+\section{Technical Skills}
+\skill{Programming languages:}{C, Python, C++, HTML, CSS, JavaScript}
+\skill{Software / Tools:}{Git, GitHub, VS Code}
+\skill{Concepts:}{OAuth 2.0 \& PKCE, session tokens, row-level security (RLS)}
+\skill{Relevant coursework:}{C Programming, Linear Algebra \& Matrix Analysis, Calculus, Digital Electronics (Verilog), Internet of Things, IT Workshop}
+
+% ---------- Positions of Responsibility ----------
+\section{Positions of Responsibility \& Extracurriculars}
+\entry{Volunteer, National Service Scheme (NSS)}{(IIIT Naya Raipur)}{Aug'26–Present}
+\begin{itemize}
+  \item Donated blood at the NSS blood donation drive
+\end{itemize}
+\vspace{2pt}
+\entry{Member, Shutterbug (Photography Club) \& Indradhanush (Arts Club)}{}{Sep'26–Present}
+
+% ---------- Hackathons ----------
+\section{Hackathons \& Competitions}
+\entry{Cipher Cell CTF – College Flagship Event}{(IIIT Naya Raipur) | 2nd Position, Girls' Category}{Sep'26}
+\begin{itemize}
+  \item Competed in challenges spanning cryptography (cipher decoding), forensics (QR-code analysis) and web security (cookie and network inspection with browser DevTools) in a murder-mystery themed CTF
+\end{itemize}
+\vspace{2pt}
+\entry{MakeInSilicon 2026 Ideathon}{(IIIT Naya Raipur) | Participant}{Nov'26}
+\begin{itemize}
+  \item Co-proposed \textbf{IntelliSense}, an event-driven near-/in-sensor Compute-in-Memory (CIM) architecture to cut energy use in always-on edge devices
+  \item An event sensor reports only brightness changes, and each event wakes only the CIM rows, tiles and readout circuits it needs, turning sensory sparsity into hardware inactivity
+  \item Studied the trade-off between sensor-to-decision energy and accuracy/latency through software modelling on event datasets
+\end{itemize}
+
+% ---------- Awards ----------
+\section{Awards \& Achievements}
+\begin{itemize}[leftmargin=\dimexpr30pt+\entryindent\relax]
+  \item Secured \textbf{2nd position} (girls' category) in Cipher Cell CTF, IIIT Naya Raipur's flagship Capture The Flag event (2026); awarded a medal and certificate
+  \item Scored \textbf{100/100 in Sanskrit} in the CBSE Class X Board Examination (2023); awarded a trophy by the Principal at the school Annual Day
+\end{itemize}
+\end{document}

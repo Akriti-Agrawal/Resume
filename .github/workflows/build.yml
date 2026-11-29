@@ -1,0 +1,81 @@
+name: Build resume PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.tex"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-resume
+  cancel-in-progress: false
+
+env:
+  PDF: Akriti_Agrawal_Resume.pdf
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@e2f99d4b3685b0da93f97e1b86ad8fab81105098 # v3
+        with:
+          root_file: resume.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -jobname=Akriti_Agrawal_Resume
+
+      - name: Install poppler-utils
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: Check PDF (1 page, no Type 3 fonts, text extracts)
+        run: |
+          set -euo pipefail
+          test -f "$PDF" || { echo "::error::$PDF was not produced"; exit 1; }
+
+          pages=$(pdfinfo "$PDF" | awk '/^Pages:/ {print $2}')
+          echo "Pages: $pages"
+          if [ "$pages" != "1" ]; then
+            echo "::error::Resume must be exactly 1 page, got $pages"; exit 1
+          fi
+
+          pdffonts "$PDF"
+          if pdffonts "$PDF" | grep -q "Type 3"; then
+            echo "::error::PDF contains Type 3 fonts"; exit 1
+          fi
+
+          pdftotext "$PDF" resume.txt
+          if ! grep -q "Akriti Agrawal" resume.txt; then
+            echo "::error::Extracted text does not contain 'Akriti Agrawal'"; exit 1
+          fi
+          echo "All checks passed."
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Akriti_Agrawal_Resume
+          path: ${{ env.PDF }}
+          if-no-files-found: error
+
+      - name: Set release name
+        id: meta
+        run: |
+          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Resume ${{ steps.meta.outputs.date }} (${{ steps.meta.outputs.sha }})
+          target_commitish: ${{ github.sha }}
+          body: Resume built from commit ${{ github.sha }}.
+          files: ${{ env.PDF }}
+          make_latest: "true"
+          fail_on_unmatched_files: true
