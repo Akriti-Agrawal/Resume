@@ -33,7 +33,9 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 % No hyphenation, so words extract whole for resume-screening software.
-\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+% Left-aligned (ragged right) like the web version: even word spacing, no stretched lines.
+\AtBeginDocument{\raggedright}
 
 % Decorative icon: shown, but extracts as nothing in copied/parsed text.
 \newcommand{\icon}[1]{\BeginAccSupp{method=escape,ActualText={}}{\small#1}\EndAccSupp{}}
@@ -41,15 +43,12 @@
 % Indent of entries relative to the section heading.
 \newlength{\entryindent}\setlength{\entryindent}{9pt}
 
-% Vertical glue that spreads sections evenly down the page.
-\newcommand{\spread}{\vspace{0pt plus 1fill}}
-
 % ---------- Commands ----------
 % Underline at a fixed depth (like CSS text-underline-offset), same for every heading.
 \newcommand{\ulfixed}[1]{\setbox0\hbox{#1}\leavevmode\rlap{\rule[-2.6pt]{\wd0}{0.6pt}}\box0}
 % Section heading: ~14.5pt, semibold, underlined.
 \renewcommand{\section}[1]{%
-  \par\spread\vspace{7pt}%
+  \par\vspace{12pt}%
   {\fontsize{14.5pt}{17pt}\fontseries{sb}\selectfont\ulfixed{#1}\par}%
   \vspace{2pt}}
 
@@ -60,7 +59,7 @@
 
 % Small filled-square bullets, indented under the entry.
 \newcommand{\sqbullet}{\raisebox{0.28ex}{\rule{0.3em}{0.3em}}}
-\setlist[itemize]{label=\sqbullet, leftmargin=30pt, labelsep=9pt,
+\setlist[itemize]{label=\sqbullet, leftmargin=\dimexpr30pt+\entryindent\relax, labelsep=11pt,
   itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt}
 
 % Skills line: indented like entries.
@@ -83,7 +82,7 @@
 \hfill\href{https://github.com/Akriti-Agrawal}{\icon{\faGithub}\ github.com/Akriti-Agrawal}\par
 \hlabel{Contact:}+91-934-071-8921 \,|\, \href{mailto:agrwl.akriti@gmail.com}{agrwl.akriti@gmail.com}%
 \hfill\href{https://www.linkedin.com/in/akriti-agrawal-2001ab43b/}{\icon{\faLinkedin}\ linkedin.com/in/akriti-agrawal-2001ab43b}\par}
-\vspace{2pt}
+\vspace{1pt}
 \hrule height 0.8pt
 \vspace{-2pt}
 
@@ -140,7 +139,7 @@
 
 % ---------- Awards ----------
 \section{Awards \& Achievements}
-\begin{itemize}[leftmargin=\dimexpr30pt+\entryindent\relax]
+\begin{itemize}
   \item Secured \textbf{2nd position} (girls' category) in Cipher Cell CTF, IIIT Naya Raipur's flagship Capture The Flag event (2026); awarded a medal and certificate
   \item Scored \textbf{100/100 in Sanskrit} in the CBSE Class X Board Examination (2023); awarded a trophy by the Principal at the school Annual Day
 \end{itemize}
