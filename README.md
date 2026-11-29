@@ -3,8 +3,8 @@
 My resume as LaTeX source. A GitHub Action compiles it on every change to `main` and publishes the PDF as a new GitHub Release.
 
 **Latest PDF:**
-- View in browser: https://akriti-agrawal.github.io/resume/Akriti_Agrawal_Resume.pdf
-- Download: https://github.com/Akriti-Agrawal/resume/releases/latest/download/Akriti_Agrawal_Resume.pdf
+- View in browser: https://akriti-agrawal.github.io/Resume/Akriti_Agrawal_Resume.pdf
+- Download: https://github.com/Akriti-Agrawal/Resume/releases/latest/download/Akriti_Agrawal_Resume.pdf
 
 ## Editing
 
