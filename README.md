@@ -2,13 +2,15 @@
 
 My resume as LaTeX source. A GitHub Action compiles it on every change to `main` and publishes the PDF as a new GitHub Release.
 
-**Latest PDF:** https://github.com/Akriti-Agrawal/resume/releases/latest/download/Akriti_Agrawal_Resume.pdf
+**Latest PDF:**
+- View in browser: https://akriti-agrawal.github.io/resume/Akriti_Agrawal_Resume.pdf
+- Download: https://github.com/Akriti-Agrawal/resume/releases/latest/download/Akriti_Agrawal_Resume.pdf
 
 ## Editing
 
 1. Edit `resume.tex` (on GitHub with the pencil icon, or locally).
 2. Commit and push to `main`.
-3. The **Build resume PDF** action compiles it, checks it (exactly one page, no Type 3 fonts, text extracts), and creates a new release. The link above always points to the newest one.
+3. The **Build resume PDF** action compiles it, checks it (exactly one page, no Type 3 fonts, text extracts), and creates a new release. It also publishes the PDF to GitHub Pages (`gh-pages` branch). Both links above always point to the newest version.
 
 You can also run the build by hand from the **Actions** tab ("Run workflow").
 

@@ -79,3 +79,27 @@ jobs:
           files: ${{ env.PDF }}
           make_latest: "true"
           fail_on_unmatched_files: true
+
+      - name: Publish PDF to GitHub Pages branch
+        # Pages serves the PDF as application/pdf, so it opens in the browser
+        # (release assets are always sent as downloads).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir site
+          cp "$PDF" site/
+          touch site/.nojekyll
+          cat > site/index.html <<HTML
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>Akriti Agrawal - Resume</title>
+          <meta http-equiv="refresh" content="0; url=$PDF">
+          <a href="$PDF">Akriti Agrawal - Resume (PDF)</a>
+          HTML
+          cd site
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="Akriti Agrawal" -c user.email="agrwl.akriti@gmail.com" \
+            commit -q -m "Publish resume PDF from ${GITHUB_SHA::7}"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
